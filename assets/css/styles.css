@@ -3017,3 +3017,13 @@ body.menu-open { overflow: hidden; }
 }
 @media (min-width: 901px) { .site-nav { margin-left: 28px; } }
 @media (min-width: 1200px) { .header__cta { white-space: nowrap; } }
+
+/* Park-model cabin cards on the modular and workforce housing page: two across on phones, four on desktop */
+.cabin-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cabin-grid .entry-card__body { padding: 14px; }
+.cabin-grid .entry-card__body h3 { font-size: 1rem; margin: 0 0 4px; }
+.cabin-grid .entry-card__body p { font-size: 0.85rem; margin: 0 0 6px; }
+.cabin-grid .plan-price strong { font-size: 1rem; }
+.cabin-grid .link-arrow { font-size: 0.8rem; }
+.cabin-grid figcaption { display: none; }
+@media (min-width: 900px) { .cabin-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
