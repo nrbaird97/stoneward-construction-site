@@ -27,7 +27,7 @@ TOP = [
 ]
 
 SECTIONS = [
-    ("Plans", [("adus", "All ADU plans"), ("gallery", "Gallery"), ("finishes", "Finishes"), ("adu-guides", "Free ADU guides")]),
+    ("Plans", [("adus", "All ADU plans"), ("modular-workforce-housing", "Workforce and park-model housing"), ("gallery", "Gallery"), ("finishes", "Finishes"), ("adu-guides", "Free ADU guides")]),
     ("Learn", [("adu-checker", "Can I build an ADU? Lot checker"), ("utah-adu-law-sb284", "Utah ADU law (SB 284)"), ("how-it-works", "How it works"), ("faq", "FAQ")]),
     ("Company", [("about", "About"), ("contact", "Contact")]),
 ]
