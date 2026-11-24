@@ -197,7 +197,10 @@ def check_page_meta(page: Path, html: str) -> None:
 
 
 def check_forbidden_text() -> None:
+    # Prices are allowed (Nate, 2026-11-24: show the factory's published "from" prices). Any HTML page
+    # that prints a dollar amount must also say that pricing is confirmed in the written quote.
     dollar_pattern = re.compile(r"\$\s*\d")
+    quote_note = "written quote"
 
     dash_patterns = [
         (chr(0x2013), "en dash"),
@@ -215,11 +218,10 @@ def check_forbidden_text() -> None:
         content = read_text(path)
         lowered = content.lower()
 
-        for line_number, line in enumerate(content.splitlines(), start=1):
-            if dollar_pattern.search(line):
-                add_issue(
-                    f"{path.relative_to(ROOT)}:{line_number}: dollar sign followed by a digit"
-                )
+        if path.suffix == ".html" and dollar_pattern.search(content) and quote_note not in lowered:
+            add_issue(
+                f"{path.relative_to(ROOT)}: shows a price but no 'confirmed in your written quote' note"
+            )
 
         for pattern, label in dash_patterns:
             if pattern.lower() in lowered:

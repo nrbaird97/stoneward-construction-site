@@ -715,6 +715,15 @@
     var links = $("[data-thanks-links]");
     if (!links) { return; }
     var magnet = new URLSearchParams(window.location.search).get("m") || "guide";
+    if (magnet === "housing") {
+      // Feasibility-review request from the modular and workforce housing page: no download, a plain next step.
+      var h1 = $("h1");
+      var lede = h1 ? h1.parentNode.querySelector(".lede") : null;
+      if (h1) { h1.textContent = "Thanks. We have your project."; }
+      if (lede) { lede.textContent = "We will look over what you sent and reach out about a feasibility review. If it is urgent, call us."; }
+      links.innerHTML = '<a class="btn btn--primary" href="modular-workforce-housing">Back to modular and workforce housing</a>';
+      return;
+    }
     var files = { guide: ["10-step guide", "downloads/10-steps-to-a-backyard-adu-in-utah.pdf"], worksheet: ["income worksheet", "downloads/backyard-adu-income-worksheet.pdf"], checklist: ["lot checklist", "downloads/backyard-adu-lot-checklist.pdf"] };
     var pick = files[magnet] || files.guide;
     links.innerHTML = '<a class="btn btn--primary" href="' + pick[1] + '" download>Download the ' + pick[0] + "</a>";
