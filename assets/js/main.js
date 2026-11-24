@@ -694,7 +694,8 @@
           phone: String(data.get("phone") || "").trim(),
           city: String(data.get("city") || ""),
           magnet: magnet,
-          page: window.location.pathname
+          // data-lead-context (set by the ADU lot checker) rides along in the page field: the sheet, the alert email and the Pipeline note all show it
+          page: window.location.pathname + (form.getAttribute("data-lead-context") ? " | " + form.getAttribute("data-lead-context") : "")
         };
         var button = form.querySelector("button[type=submit]");
         button.disabled = true;
