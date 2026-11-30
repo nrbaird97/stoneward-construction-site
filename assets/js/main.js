@@ -182,6 +182,12 @@
         link.setAttribute("aria-current", "page");
       }
     });
+    // A page inside a top-bar dropdown lights up the dropdown's own link.
+    $$(".nav-drop").forEach(function (drop) {
+      if ($(".nav-drop__panel a.is-active", drop)) {
+        $(".nav-drop__trigger", drop).classList.add("is-active");
+      }
+    });
   }
 
   function bedsRange(value) {
@@ -251,7 +257,8 @@
       '  <div class="plan-card__body">',
       '    <h3><a class="plan-card__link" href="' + detailUrl + '">' + name + '</a></h3>',
       plan.price ? '    <p class="plan-price" data-plan-price>From <strong>' + money(plan.price) + '</strong></p>' : '',
-      '    <p class="plan-size"><strong>' + sqft + '</strong> sq ft' + (plan.footprint ? ' <span>(' + escapeHtml(plan.footprint) + ')</span>' : '') + '</p>',
+      !plan.price && plan.priceNote ? '    <p class="plan-price plan-price--soon">' + escapeHtml(plan.priceNote) + '</p>' : '',
+      '    <p class="plan-size"><strong>' + sqft + '</strong> sq ft' + (plan.sqftNote ? ' ' + escapeHtml(plan.sqftNote) : '') + ((plan.units || plan.footprint) ? ' <span>(' + escapeHtml(plan.units || plan.footprint) + ')</span>' : '') + '</p>',
       '    <ul class="plan-specs">',
       '      <li><strong>' + escapeHtml(plan.beds) + '</strong> ' + bedsNoun + '</li>',
       '      <li><strong>' + escapeHtml(plan.baths) + '</strong> ' + bathsNoun + '</li>',
@@ -334,7 +341,7 @@
         return "";
       }
       return [
-        '<section class="series" data-series data-n="' + Math.min(members.length, 4) + '">',
+        '<section class="series" data-series data-n="' + Math.min(members.length, 4) + '"' + (members[0].category === "workforce" ? " data-series-wide" : "") + '>',
         '  <header class="series__head">',
         '    <div><p class="series__eyebrow">Series</p><h2>' + escapeHtml(series) + '</h2></div>',
         '    <p class="series__count" data-series-count></p>',
@@ -538,18 +545,19 @@
     var sqft = Number(plan.sqft).toLocaleString("en-US");
     document.title = plan.name + " Floor Plan | Stoneward Construction";
     $("[data-plan-name]", root).textContent = plan.name;
-    $("[data-plan-series]", root).textContent = (plan.series && plan.series !== plan.name ? plan.series + " series" : (plan.category === "home" ? "Home" : "ADU")) + " \u00B7 " + sqft + " sq ft";
+    $("[data-plan-series]", root).textContent = (plan.series && plan.series !== plan.name ? plan.series + " series" : (plan.category === "home" ? "Home" : "ADU")) + " \u00B7 " + sqft + " sq ft" + (plan.sqftNote ? " " + plan.sqftNote : "");
     $("[data-plan-about]", root).textContent = plan.about || "";
     $("[data-plan-cta]", root).setAttribute("href", "contact?plan=" + encodeURIComponent(plan.name));
 
     var facts = [
-      ["Starting at", plan.price ? money(plan.price) : "Request pricing"],
-      ["Living area", sqft + " sq ft"],
+      ["Starting at", plan.price ? money(plan.price) : (plan.priceNote || "Request pricing")],
+      ["Living area", sqft + " sq ft" + (plan.sqftNote ? " " + plan.sqftNote : "")],
+      ["Units", plan.units || ""],
       ["Footprint", plan.footprint || ""],
       ["Bedrooms", plan.beds],
       ["Bathrooms", plan.baths],
       ["Style", plan.type || ""],
-      ["Best suited for", plan.category === "home" ? "A primary home on its own lot" : "A backyard ADU, guest house or small home"]
+      ["Best suited for", plan.bestFor || (plan.category === "home" ? "A primary home on its own lot" : "A backyard ADU, guest house or small home")]
     ];
     var noteNode = $("[data-plan-price-note]", root);
     if (noteNode && plan.price) { noteNode.textContent = PRICE_NOTE; }

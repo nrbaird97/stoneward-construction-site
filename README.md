@@ -8,7 +8,8 @@ There is no build step, no framework, no package manager and no external resourc
 
 ```
 index.html               Homepage
-adus.html                All 33 plans grouped by series, with type, bedroom and size filters
+adus.html                All 36 plans grouped by series, with type (ADU, home, workforce), bedroom and size filters
+workforce-housing.html   Workforce and park model housing: employee housing units, factory projects, park models
 finishes.html            The four finish series, one category at a time
 how-it-works.html        Five-step process, who does what, budget
 about.html               The owner's story and the service area
@@ -38,6 +39,14 @@ Open `assets/js/config.js`. The phone, email and service area are stored there o
 The three contact values are each marked `VERIFY WITH OWNER`. Confirm them before launch. Do not repeat the phone number or email in the HTML, because the page scripts fill them in from this file.
 
 If you change the site URL, update `siteUrl` in `config.js`, the canonical and Open Graph tags in each HTML page, and `sitemap.xml`.
+
+## Navigation
+
+The header and the menu panel are generated. Edit `TOP`, `LAW_LINKS` or `SECTIONS` in `scripts/build_nav.py` and run `python3 scripts/build_nav.py`. The top bar keeps four links; "ADU law by city" opens a dropdown on hover or keyboard focus with the Utah overview, the SB 284 page and every `{city}-adu.html` page, so a new city page appears there automatically.
+
+## Workforce housing plans
+
+The three employee housing plans (Oasis Duplex, Oasis Fourplex, Studio Back to Back) use `category: "workforce"` in `plans.js` and have no `price` yet. Their `priceNote` ("Turnkey pricing coming soon") shows in place of a price. When the factory's turnkey pricing arrives, add `price` to each and remove `priceNote`, and update the pricing note on `workforce-housing.html`. Project photos for that page live in `assets/img/workforce/`.
 
 ## Edit plans
 
