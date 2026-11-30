@@ -3027,3 +3027,63 @@ body.menu-open { overflow: hidden; }
 .cabin-grid .link-arrow { font-size: 0.8rem; }
 .cabin-grid figcaption { display: none; }
 @media (min-width: 900px) { .cabin-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+
+/* Top bar dropdown: ADU law by city ------------------------------------------- */
+.nav-drop { position: relative; display: none; }
+.nav-drop__chev { width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px; transition: transform 160ms ease; }
+.nav-drop__panel { position: absolute; top: 100%; left: -24px; display: none; padding-top: 12px; z-index: 90; }
+.nav-drop__box { width: min(620px, calc(100vw - 48px)); padding: 18px 22px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); box-shadow: var(--shadow-lift); }
+.nav-drop__law { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.nav-drop__head { margin: 0 0 4px; color: var(--accent); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.nav-drop__cities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 18px; }
+.site-nav .nav-drop__panel a { display: block; padding: 6px 0; font-size: 0.9rem; font-weight: 500; }
+.site-nav .nav-drop__law a { font-weight: 600; }
+.site-nav .nav-drop__panel a::after { display: none; }
+@media (min-width: 901px) {
+  .nav-drop { display: flex; align-items: center; }
+  .nav-drop:hover .nav-drop__panel,
+  .nav-drop:focus-within .nav-drop__panel { display: block; }
+  .nav-drop:hover .nav-drop__chev,
+  .nav-drop:focus-within .nav-drop__chev { transform: rotate(180deg); }
+}
+
+/* Workforce plans: pricing placeholder ------------------------------------------ */
+.plan-price--soon { color: var(--accent); font-weight: 600; }
+
+/* Workforce and park model page ------------------------------------------------- */
+.feature-split { display: grid; gap: clamp(22px, 4vw, 48px); align-items: center; }
+.feature-split__media img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.feature-split__copy h2 { margin-top: 0; }
+.feature-split__copy p { color: var(--muted); }
+@media (min-width: 860px) { .feature-split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+.stat-row li { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.stat-row strong { display: block; color: var(--accent); font-size: 1.35rem; line-height: 1.2; }
+.stat-row span { color: var(--muted); font-size: 0.85rem; }
+.pricing-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 26px; padding: 18px 22px; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: var(--radius); background: var(--card); }
+.pricing-note p { margin: 0; max-width: 68ch; }
+.pricing-note strong { color: var(--accent); }
+.more-photos { margin-top: 4px; }
+.more-photos > summary { display: inline-block; margin-bottom: 16px; color: var(--accent); font-weight: 600; cursor: pointer; }
+.home-workforce .entry-card__body .link-arrow + .link-arrow { margin-left: 18px; }
+.nav-drop__trigger { display: inline-flex; align-items: center; }
+.nav-drop__chev { display: inline-block; flex: none; }
+.brand { flex-shrink: 0; }
+@media (min-width: 901px) and (max-width: 1199px) {
+  .site-nav { margin-left: 18px; gap: 14px; }
+  .site-nav a { font-size: 0.84rem; }
+}
+/* Four top links plus the dropdown need a little more room than before */
+@media (min-width: 901px) and (max-width: 999px) { .header__cta { display: none; } }
+@media (min-width: 1200px) and (max-width: 1319px) {
+  .header__phone { display: none; }
+  .header__phone-icon { display: inline-flex; }
+}
+/* Workforce series gets a full row at the top of the plan catalog */
+.series[data-series-wide] { grid-column: 1 / -1; }
+@media (min-width: 640px) {
+  .series[data-series-wide] .series__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.page-intro .hero__actions { margin-top: 22px; }
+.page-intro .lede + .lede { margin-top: 0.6em; }
+.stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
